@@ -1,0 +1,14 @@
+# When a release becomes public here, tell the central registrar in shared-workflows once.
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: ai-credential-broker
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
